@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nse-fpi-flows"
+version = "0.1.0"
+description = "Do foreign investors leave Indian equities when NASDAQ rises? A ten-year test on NSDL data"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Thandava Krishna Attuluri" }]
+dependencies = ["pandas>=2.1", "numpy>=1.26", "scipy>=1.11", "statsmodels>=0.14",
+                "requests>=2.31", "lxml>=4.9", "matplotlib>=3.8"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+nse-fpi = "nse_fpi.__main__:main"
+
+[tool.setuptools]
+packages = ["nse_fpi"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
