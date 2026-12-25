@@ -11,6 +11,11 @@ idea on every daily FPI equity flow NSDL has published since 2017.
 
 ![NASDAQ up-rate in outflow and inflow periods](docs/up_rate.png)
 
+**Interactive version:** `streamlit run app.py` lets you change the period, switch to the S&P 500,
+and see what the wrong dates do to the result.
+
+![Streamlit app](docs/app.png)
+
 ## Verdict
 
 **Not supported.** The hypothesis needs a *negative* correlation between FPI flows and NASDAQ.
@@ -60,7 +65,8 @@ forecasting, not cause.
 
 - **The link has faded.** The rolling 24-month correlation fell from about +0.4 in early 2025 to
   −0.16 in November 2026. That latest value has an interval of −0.41 to +0.29: it could be a new
-  regime or noise.
+  regime or noise. One month matters a lot: in November 2026 FPIs bought a record ₹1.62 lakh crore
+  while NASDAQ fell. Without it the reading is −0.03, so "about zero" is the fair summary.
 - **Whole years can look like rotation.** FPIs sold ₹1.66 lakh crore in 2025 while NASDAQ gained
   about 20%. But they also bought heavily in 2019, 2020 and 2023, when NASDAQ rose 36–44%, and
   sold in 2022, when it fell 33%.
@@ -104,6 +110,8 @@ effect. Both rules are tested in `tests/test_align.py`.
   the two calendars differ on about 5 days a year.
 - Monthly and quarterly samples are small. The gap in the first chart is clear for weeks
   (p = 0.006), borderline for months (p = 0.05) and not significant for quarters (p = 0.31).
+- FRED carries only the latest ten years of the S&P 500, so results that use it will lose their
+  earliest days in later re-runs. NASDAQ is not affected.
 - Net flow includes IPOs and block deals. Some large outflow days fall at month-ends, where index
   rebalancing may play a part; that is not modelled.
 
@@ -125,11 +133,12 @@ git clone https://github.com/thandav27/nse-fpi-flows
 cd nse-fpi-flows
 pip install -e ".[dev]"
 python -m nse_fpi                              # downloads two FRED series, rebuilds everything
-pytest -q                                      # 29 tests
+pytest -q                                      # 34 tests
+streamlit run app.py                           # interactive app
 python -m nse_fpi --refresh-nsdl 2026-12-24    # re-download NSDL (about 8 minutes, cached)
 ```
 
-Five of the tests check the claims above and are skipped until the FRED files are downloaded.
+Eight of the tests check the claims above and the app, and are skipped until the FRED files are downloaded.
 Every number here is in [`docs/results.json`](docs/results.json).
 
 ## Project layout
@@ -140,7 +149,8 @@ nse_fpi/align.py      reporting-date shift, time zones, flow scaling
 nse_fpi/stats.py      block bootstrap, lead-lag, Granger, Newey-West OLS, event study
 nse_fpi/analysis.py   runs every test
 nse_fpi/charts.py     README charts and LinkedIn cards
-tests/                29 tests: planted effects, real NSDL page, the README's claims
+app.py                Streamlit app
+tests/                34 tests: planted effects, real NSDL page, the README's claims, the app
 ```
 
 Part of a series on Indian market data:

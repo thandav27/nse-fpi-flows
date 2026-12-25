@@ -38,3 +38,12 @@ def test_recent_period_is_inconclusive(r):
 
 def test_reverse_granger_is_fragile(r):
     assert r["granger"]["flow_to_nasdaq"][0]["p"] < .05 < r["granger_excl_2020"]["flow_to_nasdaq"]["p"]
+
+
+def test_november_2026_drives_the_latest_reading():
+    from nse_fpi import align
+    p = analysis.load_panel()
+    m = align.to_period(p[p.flow.notna()], "M").iloc[1:-1]
+    assert str(m.net_cr.idxmax()) == "2026-11"
+    rest = m.iloc[-24:].drop(m.net_cr.idxmax())
+    assert abs(rest.flow.corr(rest.nasdaq)) < 0.1

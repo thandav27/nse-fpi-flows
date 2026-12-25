@@ -1,0 +1,8 @@
+# Used by Streamlit Community Cloud
+pandas>=2.1
+numpy>=1.26
+scipy>=1.11
+statsmodels>=0.14
+requests>=2.31
+plotly>=5.20
+streamlit>=1.50

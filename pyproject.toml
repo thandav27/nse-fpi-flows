@@ -14,7 +14,8 @@ dependencies = ["pandas>=2.1", "numpy>=1.26", "scipy>=1.11", "statsmodels>=0.14"
                 "requests>=2.31", "lxml>=4.9", "matplotlib>=3.8"]
 
 [project.optional-dependencies]
-dev = ["pytest>=8"]
+app = ["streamlit>=1.50", "plotly>=5.20"]
+dev = ["pytest>=8", "streamlit>=1.50", "plotly>=5.20"]
 
 [project.scripts]
 nse-fpi = "nse_fpi.__main__:main"

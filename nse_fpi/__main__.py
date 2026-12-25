@@ -25,9 +25,10 @@ def main(argv: list[str] | None = None) -> None:
             raise SystemExit(f"Days do not add up to NSDL's monthly total:\n{bad}")
         flows.to_csv(analysis.DATA / "fpi_equity_daily.csv")
         check.to_csv(analysis.DATA / "nsdl_reconciliation.csv", index=False)
-    if a.refresh_fred or not all((raw / f"{s}.csv").exists() for s in sources.FRED_SERIES):
-        print("Downloading FRED series ...")
+    if a.refresh_fred:
         sources.download_fred("2016-01-01", raw)
+    elif got := sources.fetch_missing_fred(raw):
+        print("Downloaded from FRED:", ", ".join(got))
 
     res, tab = analysis.run(analysis.load_panel())
     docs: Path = analysis.ROOT / "docs"

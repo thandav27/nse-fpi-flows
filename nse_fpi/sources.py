@@ -142,6 +142,30 @@ def download_fred(start: str, folder: Path) -> None:
         (folder / f"{sid}.csv").write_text(r.text)
 
 
+def fetch_missing_fred(folder: Path, start: str = "2016-01-01") -> list[str]:
+    """Download only the series that are not on disk (NASDAQ and S&P 500 in a fresh clone).
+
+    A file is written only once its content looks right, so a failed or blocked download
+    never leaves something behind that would be read as data.
+    """
+    folder = Path(folder)
+    folder.mkdir(parents=True, exist_ok=True)
+    fetched = []
+    for sid in FRED_SERIES:
+        path = folder / f"{sid}.csv"
+        if path.exists():
+            continue
+        r = requests.get(FRED_URL.format(id=sid, start=start), timeout=60)
+        r.raise_for_status()
+        if sid not in r.text.split("\n", 1)[0] or r.text.count("\n") < 1000:
+            raise RuntimeError(f"FRED returned something other than the {sid} series")
+        tmp = path.with_suffix(".tmp")
+        tmp.write_text(r.text)
+        tmp.replace(path)
+        fetched.append(sid)
+    return fetched
+
+
 def load_fred(folder: Path) -> pd.DataFrame:
     """Levels on US trading days; holidays are left as NaN, never filled."""
     cols = {}
