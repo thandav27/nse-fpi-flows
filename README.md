@@ -1,6 +1,9 @@
 # nse-fpi-flows
 
+[![Live app](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://nse-fpi-flows.streamlit.app/)
 ![tests](https://github.com/thandav27/nse-fpi-flows/actions/workflows/tests.yml/badge.svg)
+
+**▶ Live app: [nse-fpi-flows.streamlit.app](https://nse-fpi-flows.streamlit.app/)**
 
 **Do foreign investors pull out of Indian equities when NASDAQ rises? I believed so. Ten years
 of daily data say the opposite.**
@@ -11,10 +14,10 @@ idea on every daily FPI equity flow NSDL has published since 2017.
 
 ![NASDAQ up-rate in outflow and inflow periods](docs/up_rate.png)
 
-**Interactive version:** `streamlit run app.py` lets you change the period, switch to the S&P 500,
+In the [live app](https://nse-fpi-flows.streamlit.app/) you can change the period, switch to the S&P 500,
 and see what the wrong dates do to the result.
 
-![Streamlit app](docs/app.png)
+[![Streamlit app](docs/app.png)](https://nse-fpi-flows.streamlit.app/)
 
 ## Verdict
 
